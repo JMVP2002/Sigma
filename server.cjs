@@ -71,7 +71,7 @@ app.post("/usuarios", verificarToken, soloAdmin, async (req, res) => {
   const { nombre, usuario, password, rol } = req.body;
 
   try {
-    const hash = await bcrypt.hash(password, 10);
+    const hash = await bcryptjs.hash(password, 10);
     await db.query(
       "INSERT INTO usuarios (nombre, usuario, password, rol) VALUES (?,?,?,?)",
       [nombre, usuario, hash, rol]
